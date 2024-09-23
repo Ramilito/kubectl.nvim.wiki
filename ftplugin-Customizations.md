@@ -3,7 +3,7 @@ You can expand `kubectl.nvim` by adding your own ftplugins for the `k8s_*` filet
 ## ArgoCD
 
 In this example, I add to my config's location `~/.config/nvim/ftplugin/k8s_fallback.lua`
-It defines the `<Plug>(kubectl.select)` keymap to open the application's page on our browser using the server's ingress host.
+It defines the <kbd>\<Plug>(kubectl.select)</kbd> keymap to open the application's page on our browser using the server's ingress host.
 
 > [!WARNING]
 > This might not work for everyone, the ingress may not return a host or your
