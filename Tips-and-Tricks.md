@@ -8,8 +8,7 @@ vim.api.nvim_create_autocmd('FileType', {
   group = group,
   pattern = 'k8s_*',
   callback = function(ev)
-    local k = vim.keymap.set
-    k('n', 'Z', function()
+    vim.keymap.set('n', 'Z', function()
       local state = require 'kubectl.state'
       local current = state.getFilter()
       local faults_filter = '!1/1,!2/2,!3/3,!4/4,!5/5,!6/6,!7/7,!Completed,!Terminating'
