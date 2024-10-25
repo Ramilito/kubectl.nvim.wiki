@@ -1,3 +1,3 @@
 Welcome to the kubectl.nvim wiki!
 
-<img width="822" alt="image" src="https://github.com/user-attachments/assets/630993a4-fefe-4bc7-9b23-f08579cf1585">
+<img width="830" alt="image" src="https://github.com/user-attachments/assets/9b725111-44d8-4057-ace4-f54f47065b0a">
