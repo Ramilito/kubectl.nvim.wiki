@@ -23,3 +23,46 @@ vim.api.nvim_create_autocmd('FileType', {
 ```
 
 With this filter you would still see pods with 8 or more containers but it gives you a general idea of how you can customize and add your own filters
+
+## Kill pod with prompt
+
+Sometimes we want to be able to have more control over the underlying `kubectl command` that is running.
+For that case, we can customize with an action menu. For example, to kill pod but control the flags before you can add this to your `ftplugin/k8s_pods.lua`:
+
+```lua
+local ResourceBuilder = require 'kubectl.resourcebuilder'
+local commands = require 'kubectl.actions.commands'
+local pod_view = require 'kubectl.views.pods'
+
+vim.schedule(function()
+  vim.api.nvim_buf_set_keymap(0, 'n', 'gk', '', {
+    noremap = true,
+    silent = true,
+    desc = 'Kill prompt',
+    callback = function()
+      local name, ns = pod_view.getCurrentSelection()
+      local builder = ResourceBuilder:new 'kubectl_drain'
+      local pod_def = {
+        ft = 'k8s_kill_pod',
+        display = string.format('Kill pod: %s/%s?', ns, name),
+        resource = ns .. '/' .. name,
+        cmd = { 'delete', 'pod', name, '-n', ns },
+      }
+      local data = {
+        { text = 'cascade:', value = 'background', cmd = '--cascade' },
+        { text = 'dry run:', value = 'none', cmd = '--dry-run' },
+        { text = 'grade period:', value = '-1', cmd = '--grace-period' },
+        { text = 'timeout:', value = '0s', cmd = '--timeout' },
+        { text = 'force:', value = 'false', cmd = '--force' },
+      }
+
+      builder:action_view(pod_def, data, function(args)
+        commands.shell_command_async('kubectl', args)
+      end)
+    end,
+  })
+end)
+```
+
+The result is something like this:
+<img width="1086" alt="image" src="https://github.com/user-attachments/assets/a3e350e3-4292-4d72-bb03-82f1f763128e">
