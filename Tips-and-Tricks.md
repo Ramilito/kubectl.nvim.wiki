@@ -66,3 +66,20 @@ end)
 
 The result is something like this:
 <img width="1086" alt="image" src="https://github.com/user-attachments/assets/a3e350e3-4292-4d72-bb03-82f1f763128e">
+
+## Dynamic titlestring
+
+the `vim.o.titlestring` allows us to change the terminal's title (if the terminal allows it). We can utilize our `k8s_*` filetype pattern to change the titlestring if we're on the plugin to see relevant info in the title.
+
+Set up this autocmd (I did it in the lazy.nvim conf of the plugin under `init = function() end`:
+
+```lua
+local group = vim.api.nvim_create_augroup('kubectl_user', { clear = true })
+vim.api.nvim_create_autocmd('FileType', {
+  group = group,
+  pattern = 'k8s_*',
+  callback = function()
+    vim.opt.titlestring = 'k8s: %t'
+  end,
+})
+```
