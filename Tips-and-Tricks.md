@@ -83,3 +83,4 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 ```
+<img width="244" alt="image" src="https://github.com/user-attachments/assets/f982eafd-b6b8-4ad6-9310-9dc983ddae0c">
