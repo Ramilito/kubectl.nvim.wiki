@@ -84,3 +84,29 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 ```
 <img width="244" alt="image" src="https://github.com/user-attachments/assets/f982eafd-b6b8-4ad6-9310-9dc983ddae0c">
+
+## Copy container exec command
+
+Some users don't find it really useful using Neovim's terminal, you can create `ftplugin/k8s_containers.lua` to contain this <kbd>gx</kbd> keymap that copies the entire `kubectl exec` command to your clipboard:
+
+```lua
+local mappings = require 'kubectl.mappings'
+local pod_view = require 'kubectl.views.pods'
+local tables = require 'kubectl.utils.tables'
+
+vim.api.nvim_buf_set_keymap(0, 'n', '<Plug>(kubectl.browse)', '', {
+  noremap = true,
+  silent = true,
+  desc = 'Copy exec command',
+  callback = function()
+    local container_name = tables.getCurrentSelection(unpack { 1 })
+    local exec_cmd = string.format('kubectl exec -it %s -n %s -c %s -- /bin/sh', pod_view.selection.pod, pod_view.selection.ns, container_name)
+    vim.notify(exec_cmd)
+    vim.fn.setreg('+', exec_cmd)
+  end,
+})
+
+vim.schedule(function()
+  mappings.map_if_plug_not_set('n', 'gx', '<Plug>(kubectl.browse)')
+end)
+```
