@@ -110,3 +110,34 @@ vim.schedule(function()
   mappings.map_if_plug_not_set('n', 'gx', '<Plug>(kubectl.browse)')
 end)
 ```
+
+## Direnv together with AWS
+
+
+This setup ensures that kubectl runs with the correct AWS credentials by pulling environment variables managed by Direnv, you can read more here: [#432](https://github.com/Ramilito/kubectl.nvim/issues/432#issuecomment-2620104793)
+
+```lua
+local function get_aws_env_vars()
+    local result = {}
+    local varNames = { "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_DEFAULT_REGION", "AWS_DEFAULT_OUTPUT" }
+    for _, var in ipairs(varNames) do
+        result[var] = os.getenv(var)
+    end
+    return result
+end
+
+return {
+    {
+        "ramilito/kubectl.nvim",
+        keys = {
+            { "<C-k>", function () require("kubectl").toggle() end, desc = "Toggle K8s", mode = "n" },
+        },
+        opts = {
+            kubectl_cmd = {
+                cmd = "kubectl",
+                env = get_aws_env_vars(),
+            }
+        },
+    },
+}
+```
