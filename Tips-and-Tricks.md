@@ -1,3 +1,10 @@
+## Alias
+
+Create an alias that opens `kubectl.nvim` directly from the terminal: 
+```shell
+alias k8s="nvim -c 'lua require(\"kubectl\").toggle({tab=true})'"
+```
+
 ## Toggle faults
 
 If you want to be able to see only unhealthy pods, you can set a keymap like so:
